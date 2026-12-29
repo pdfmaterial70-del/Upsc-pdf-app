@@ -211,25 +211,53 @@
 <script>
   var PDF_DATA = {
     "ncert-hi": [
-      { title: "Sample Class 6 History NCERT (Hindi)", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+      {
+        title: "NCERT in Hindi",
+        sub: "All Class & Subject PDFs",
+        folderId: "1ZBeeKnr6PPPGsqndit_PGeUoyO74lvnf"
+      }
     ],
     "ncert-en": [
-      { title: "Sample Class 6 History NCERT (English)", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+      {
+        title: "NCERT in English",
+        sub: "All Class & Subject PDFs",
+        folderId: "1uW4DhB1SbuOVCNEwO6Ga1Hjf0igTiG7m"
+      }
     ],
     "ebooks": [
-      { title: "Sample Standard Book Notes", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
-    ],
-    "current": [
-      { title: "Monthly Current Affairs PDF", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
-    ],
-    "facts": [
-      { title: "Important Articles & Facts", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+      {
+        title: "Standard E-Books",
+        sub: "Reference Books & Notes",
+        folderId: "1Am81dYas3W1e43urgWTn9zmnrXRJBL4K"
+      }
     ],
     "static": [
-      { title: "Static GK One-Liner PDF", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+      {
+        title: "Static GK",
+        sub: "All Static GK PDFs",
+        folderId: "1H-p-bUixQ2o3tCwGF7Ft98Tj2mrtW3FQ"
+      }
+    ],
+    "current": [
+      {
+        title: "Previous Year Papers",
+        sub: "All Exam PYQ PDFs",
+        folderId: "1LINldzS0tViHFGEuwp1kaFvtST3Seidc"
+      }
+    ],
+    "facts": [
+      {
+        title: "Previous Year Papers",
+        sub: "All Exam PYQ PDFs",
+        folderId: "1LINldzS0tViHFGEuwp1kaFvtST3Seidc"
+      }
     ],
     "mcq": [
-      { title: "History & GS Live Quiz (Telegram)", url: "https://t.me/Apnaitihass" }
+      {
+        title: "History & GS Live Quiz (Telegram)",
+        sub: "Daily Practice MCQs",
+        url: "https://t.me/Apnaitihass"
+      }
     ]
   };
 
@@ -250,15 +278,22 @@
     var html = "";
     for (var i = 0; i < items.length; i++) {
       var item = items[i];
-      if (item.url) {
+      var subText = item.sub ? item.sub : (item.folderId ? "Google Drive Folder" : (item.url ? "External Link" : "PDF Material"));
+      var safeTitle = item.title.replace(/'/g, "");
+      if (item.folderId) {
         html += '<div class="pdf-item">' +
-          '<div><h4>' + item.title + '</h4><span>External Link</span></div>' +
+          '<div><h4>' + item.title + '</h4><span>' + subText + '</span></div>' +
+          '<button class="btn-view" onclick="openFolder(\'' + safeTitle + '\', \'' + item.folderId + '\')">Open</button>' +
+          '</div>';
+      } else if (item.url) {
+        html += '<div class="pdf-item">' +
+          '<div><h4>' + item.title + '</h4><span>' + subText + '</span></div>' +
           '<a class="btn-view" href="' + item.url + '" target="_blank">Open</a>' +
           '</div>';
       } else {
         html += '<div class="pdf-item">' +
-          '<div><h4>' + item.title + '</h4><span>PDF Material</span></div>' +
-          '<button class="btn-view" onclick="openPdf(\'' + item.title + '\', \'' + item.driveFileId + '\')">View</button>' +
+          '<div><h4>' + item.title + '</h4><span>' + subText + '</span></div>' +
+          '<button class="btn-view" onclick="openPdf(\'' + safeTitle + '\', \'' + item.driveFileId + '\')">View</button>' +
           '</div>';
       }
     }
@@ -270,10 +305,21 @@
     document.getElementById("catModal").classList.remove("open");
   }
 
+  function openFolder(title, folderId) {
+    document.getElementById("pdfTitle").textContent = title;
+    document.getElementById("pdfFrame").src = "https://drive.google.com/embeddedfolderview?id=" + folderId + "#list";
+    var dlBtn = document.getElementById("pdfDownload");
+    dlBtn.textContent = "Drive App";
+    dlBtn.href = "https://drive.google.com/drive/folders/" + folderId;
+    document.getElementById("pdfModal").classList.add("open");
+  }
+
   function openPdf(title, fileId) {
     document.getElementById("pdfTitle").textContent = title;
     document.getElementById("pdfFrame").src = "https://drive.google.com/file/d/" + fileId + "/preview";
-    document.getElementById("pdfDownload").href = "https://drive.google.com/uc?export=download&id=" + fileId;
+    var dlBtn = document.getElementById("pdfDownload");
+    dlBtn.textContent = "Download";
+    dlBtn.href = "https://drive.google.com/uc?export=download&id=" + fileId;
     document.getElementById("pdfModal").classList.add("open");
   }
 
