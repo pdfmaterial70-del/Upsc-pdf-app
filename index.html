@@ -87,6 +87,115 @@
     .pdf-iframe { width: 100%; height: 100%; border: none; }
   </style>
 </head>
+<style>
+  body { background: #e8e8e8; color: #000000; }
+  header { background: #0f0f0f !important; border-bottom: 3px solid #4B00D1; }
+  .card-box {
+    border: 2px solid #000000 !important;
+    box-shadow: 4px 4px 0px #000000 !important;
+    border-radius: 10px !important;
+  }
+  .card-box:active { transform: translate(2px, 2px) !important; box-shadow: 2px 2px 0px #000000 !important; }
+  .card-label {
+    color: #000000 !important;
+    font-weight: 900 !important;
+    font-size: 13.5px !important;
+    letter-spacing: 0.4px !important;
+  }
+  .art-title { color: #000000 !important; font-weight: 900 !important; }
+  .badge-oval { border: 2px solid #000000 !important; background: #000000; color: #fff !important; }
+  .btn-view { background: #000000 !important; color: #fff !important; font-weight: 800 !important; }
+  .modal-header { background: #0f0f0f !important; border-bottom: 2px solid #4B00D1; }
+  .drawer-content h2 { color: #000000 !important; border-bottom: 2px solid #000000 !important; }
+</style>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <button class="menu-btn" onclick="openDrawer()">&#9776;</button>
+    <h1>Home</h1>
+  </div>
+  <a class="tg-btn" href="https://t.me/Apnaitihass" target="_blank">
+    <span class="tg-icon">&#10148;</span>
+    <span>Join us on Telegram</span>
+  </a>
+</header>
+
+<div class="grid">
+  <div class="card-wrap" onclick="openCategory('ncert-hi', 'NCERT IN HINDI')">
+    <div class="card-box">
+      <div class="art-title">NCERT IN HINDI</div>
+      <div class="art-icon">&#128214;</div>
+      <div class="art-sub">Page By Page</div>
+    </div>
+    <div class="card-label">NCERT IN HINDI</div>
+  </div>
+
+  <div class="card-wrap" onclick="openCategory('ncert-en', 'NCERT IN ENGLISH')">
+    <div class="card-box">
+      <div class="art-title">NCERT IN ENGLISH</div>
+      <div class="art-icon">&#128218;</div>
+      <div class="art-sub">Page By Page</div>
+    </div>
+    <div class="card-label">NCERT IN ENGLISH</div>
+  </div>
+
+  <div class="card-wrap" onclick="openCategory('ebooks', 'STANDARD E-BOOKS')">
+    <div class="card-box">
+      <div class="art-title">STANDARD</div>
+      <div class="badge-oval">E-BOOKS</div>
+      <div class="art-sub">For CSE Exam</div>
+    </div>
+    <div class="card-label">STANDARD E-BOOKS</div>
+  </div>
+
+  <div class="card-wrap" onclick="openCategory('current', 'CURRENT AFFAIRS')">
+    <div class="card-box">
+      <div class="art-title">CURRENT AFFAIRS</div>
+      <div class="art-icon">&#127758;</div>
+      <div class="art-sub">Daily &amp; Monthly</div>
+    </div>
+    <div class="card-label">CURRENT AFFAIRS</div>
+  </div>
+
+  <div class="card-wrap" onclick="openCategory('facts', 'E-BOOKS FACT & ARTIC..')">
+    <div class="card-box">
+      <div class="art-title">UNCOVER THE FACTS</div>
+      <div class="art-icon">&#128240;</div>
+      <div class="art-sub">Articles &amp; Notes</div>
+    </div>
+    <div class="card-label">E-BOOKS FACT &amp; ARTIC..</div>
+  </div>
+
+  <div class="card-wrap" onclick="openCategory('static', 'STATIC GK')">
+    <div class="card-box">
+      <div class="art-title">STATIC GK</div>
+      <div class="art-icon">&#127963;</div>
+      <div class="art-sub">One-Liners &amp; Charts</div>
+    </div>
+    <div class="card-label">STATIC GK</div>
+  </div>
+
+  <div class="card-wrap" onclick="openCategory('mcq', 'LIVE MCQ TEST')">
+    <div class="card-box">
+      <div class="art-icon">&#9997;&#65039;</div>
+      <div class="art-title">MOCK &amp; PYQ</div>
+      <div class="art-sub">Practice Daily</div>
+    </div>
+    <div class="card-label">LIVE MCQ TEST</div>
+  </div>
+</div>
+
+<!-- Side Menu Drawer -->
+<div class="drawer" id="drawer" onclick="closeDrawer(event)">
+  <div class="drawer-content">
+    <h2>UPSC PDF Material</h2>
+    <a href="#" onclick="closeDrawer()">Home</a>
+    <a href="https://t.me/Apnaitihass" target="_blank">Join Telegram</a>
+    <a href="#" onclick="openCategory('mcq', 'LIVE MCQ TEST'); closeDrawer();">Live MCQ Test</a>
+  </div>
+</div>
 <!-- Category PDF List Modal -->
 <div class="modal" id="catModal">
   <div class="modal-header">
@@ -149,10 +258,10 @@
           <a class="btn-view" href="${item.url}" target="_blank">Open</a>
         </div>;
       }
-      return <div class="pdf-item">
+      return `<div class="pdf-item">
         <div><h4>${item.title}</h4><span>PDF Material</span></div>
         <button class="btn-view" onclick="openPdf('${item.title}', '${item.driveFileId}')">View</button>
-      </div>;
+      </div>`;
     }).join("");
     document.getElementById("catModal").classList.add("open");
   }
