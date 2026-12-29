@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UPSC PDF Material - Home</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f2f2f2; color: #111; padding-bottom: 30px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #e8e8e8; color: #000000; }
     header {
-      background: #4B00D1; color: #fff; padding: 12px 14px;
+      background: #0f0f0f; color: #fff; padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between;
       position: sticky; top: 0; z-index: 20;
+      border-bottom: 3px solid #4B00D1;
       box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
     .header-left { display: flex; align-items: center; gap: 14px; }
-    .menu-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; line-height: 1; }
-    .header-left h1 { font-size: 19px; font-weight: 600; }
+    .menu-btn { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+    .header-left h1 { font-size: 19px; font-weight: bold; }
     .tg-btn {
-      display: flex; align-items: center; gap: 8px;
-      color: #fff; text-decoration: none; font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: bold;
     }
     .tg-icon {
       width: 28px; height: 28px; border-radius: 50%;
@@ -27,88 +28,80 @@
     }
     .grid {
       display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 14px 12px; padding: 14px 12px; max-width: 600px; margin: 0 auto;
+      gap: 14px; padding: 16px; max-width: 600px; margin: 0 auto;
     }
-    .card-wrap { text-decoration: none; color: inherit; cursor: pointer; display: block; }
+    .card-wrap { cursor: pointer; text-align: center; }
     .card-box {
-      background: #fff; border-radius: 10px; height: 112px;
+      background: #fff;
+      border: 2px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      border-radius: 10px;
+      padding: 18px 10px;
+      min-height: 118px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-      transition: transform 0.12s;
+      transition: transform 0.1s ease;
     }
-    .card-box:active { transform: scale(0.96); }
-    .card-label {
-      text-align: center; font-size: 13.5px; font-weight: 600;
-      margin-top: 8px; color: #111; text-transform: uppercase; letter-spacing: 0.2px;
-    }
-    .art-title { font-family: Georgia, serif; font-weight: 900; font-size: 11px; letter-spacing: 0.5px; color: #111; }
-    .art-sub { font-size: 10px; color: #666; margin-top: 4px; font-style: italic; }
-    .art-icon { font-size: 26px; margin: 3px 0; }
+    .card-box:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000000; }
+    .art-title { font-size: 13px; font-weight: 900; color: #000000; margin-bottom: 6px; }
+    .art-icon { font-size: 28px; margin: 4px 0; }
+    .art-sub { font-size: 11px; color: #444; font-weight: 600; }
     .badge-oval {
-      border: 1.5px solid #111; border-radius: 50%; padding: 4px 12px;
-      font-size: 11px; font-weight: 800; margin: 4px 0;
+      display: inline-block; padding: 3px 12px; border-radius: 20px;
+      border: 2px solid #000000; background: #000000; color: #fff;
+      font-size: 12px; font-weight: 900; margin: 4px 0;
+    }
+    .card-label {
+      margin-top: 8px; color: #000000;
+      font-weight: 900; font-size: 12.5px; letter-spacing: 0.3px;
     }
     .drawer {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: none; z-index: 50;
     }
-    .drawer.open { display: flex; }
+    .drawer.open { display: block; }
     .drawer-content {
-      background: #fff; width: 250px; height: 100%; padding: 20px 16px;
+      background: #fff; width: 250px; height: 100%; padding: 20px;
       display: flex; flex-direction: column; gap: 14px;
     }
-    .drawer-content h2 { font-size: 17px; color: #4B00D1; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-    .drawer-content a { text-decoration: none; color: #222; font-size: 15px; font-weight: 500; padding: 6px 0; }
+    .drawer-content h2 {
+      font-size: 18px; color: #000000; padding-bottom: 10px;
+      border-bottom: 2px solid #000000;
+    }
+    .drawer-content a {
+      text-decoration: none; color: #111; font-size: 15px; font-weight: bold;
+      padding: 8px 0; border-bottom: 1px solid #eee;
+    }
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      z-index: 100; flex-direction: column;
+      position: fixed; inset: 0; background: #fff;
+      display: none; flex-direction: column; z-index: 100;
     }
     .modal.open { display: flex; }
     .modal-header {
-      background: #4B00D1; color: #fff; padding: 12px 14px;
+      background: #0f0f0f; color: #fff; padding: 12px 14px;
+      border-bottom: 2px solid #4B00D1;
       display: flex; justify-content: space-between; align-items: center;
     }
     .modal-header h3 { font-size: 15px; }
     .close-btn {
       background: #ef4444; color: #fff; border: none; padding: 6px 12px;
-      border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+      border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer;
     }
     .modal-body { background: #fff; flex: 1; overflow-y: auto; padding: 14px; }
     .pdf-item {
-      border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+      border: 2px solid #000000; border-radius: 8px; padding: 12px;
+      margin-bottom: 12px; background: #fafafa;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .pdf-item h4 { font-size: 14px; color: #111; }
-    .pdf-item span { font-size: 12px; color: #64748b; }
+    .pdf-item h4 { font-size: 14px; color: #000; margin-bottom: 4px; }
+    .pdf-item span { font-size: 12px; color: #555; }
     .btn-view {
-      background: #4B00D1; color: #fff; border: none; padding: 7px 14px;
-      border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+      background: #000000; color: #fff; border: none; padding: 8px 14px;
+      border-radius: 6px; font-size: 12px; font-weight: 800;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
     }
-    .pdf-iframe { width: 100%; height: 100%; border: none; }
+    .pdf-iframe { width: 100%; height: 100%; border: none; flex: 1; }
   </style>
 </head>
-<style>
-  body { background: #e8e8e8; color: #000000; }
-  header { background: #0f0f0f !important; border-bottom: 3px solid #4B00D1; }
-  .card-box {
-    border: 2px solid #000000 !important;
-    box-shadow: 4px 4px 0px #000000 !important;
-    border-radius: 10px !important;
-  }
-  .card-box:active { transform: translate(2px, 2px) !important; box-shadow: 2px 2px 0px #000000 !important; }
-  .card-label {
-    color: #000000 !important;
-    font-weight: 900 !important;
-    font-size: 13.5px !important;
-    letter-spacing: 0.4px !important;
-  }
-  .art-title { color: #000000 !important; font-weight: 900 !important; }
-  .badge-oval { border: 2px solid #000000 !important; background: #000000; color: #fff !important; }
-  .btn-view { background: #000000 !important; color: #fff !important; font-weight: 800 !important; }
-  .modal-header { background: #0f0f0f !important; border-bottom: 2px solid #4B00D1; }
-  .drawer-content h2 { color: #000000 !important; border-bottom: 2px solid #000000 !important; }
-</style>
-
 <body>
 
 <header>
@@ -187,7 +180,6 @@
   </div>
 </div>
 
-<!-- Side Menu Drawer -->
 <div class="drawer" id="drawer" onclick="closeDrawer(event)">
   <div class="drawer-content">
     <h2>UPSC PDF Material</h2>
@@ -196,7 +188,7 @@
     <a href="#" onclick="openCategory('mcq', 'LIVE MCQ TEST'); closeDrawer();">Live MCQ Test</a>
   </div>
 </div>
-<!-- Category PDF List Modal -->
+
 <div class="modal" id="catModal">
   <div class="modal-header">
     <h3 id="catTitle">PDF List</h3>
@@ -205,12 +197,11 @@
   <div class="modal-body" id="catList"></div>
 </div>
 
-<!-- PDF Viewer Modal -->
 <div class="modal" id="pdfModal">
   <div class="modal-header">
     <h3 id="pdfTitle">PDF Viewer</h3>
     <div style="display:flex;gap:8px;align-items:center;">
-      <a id="pdfDownload" class="btn-view" style="background:#fff;color:#000 !important;" href="#" target="_blank">Download</a>
+      <a id="pdfDownload" class="btn-view" style="background:#fff;color:#000;" href="#" target="_blank">Download</a>
       <button class="close-btn" onclick="closePdfModal()">Close</button>
     </div>
   </div>
@@ -218,7 +209,7 @@
 </div>
 
 <script>
-  const PDF_DATA = {
+  var PDF_DATA = {
     "ncert-hi": [
       { title: "Sample Class 6 History NCERT (Hindi)", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
     ],
@@ -242,33 +233,47 @@
     ]
   };
 
-  function openDrawer() { document.getElementById("drawer").classList.add("open"); }
-  function closeDrawer(e) {
-    if (!e || e.target.id === "drawer") document.getElementById("drawer").classList.remove("open");
+  function openDrawer() {
+    document.getElementById("drawer").classList.add("open");
   }
-function openCategory(key, title) {
+
+  function closeDrawer(e) {
+    if (!e || e.target.id === "drawer") {
+      document.getElementById("drawer").classList.remove("open");
+    }
+  }
+
+  function openCategory(key, title) {
     document.getElementById("catTitle").textContent = title;
-    const listEl = document.getElementById("catList");
-    const items = PDF_DATA[key] || [];
-  listEl.innerHTML = items.map(function(item) {
+    var listEl = document.getElementById("catList");
+    var items = PDF_DATA[key] || [];
+    var html = "";
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
       if (item.url) {
-        return '<div class="pdf-item">' +
+        html += '<div class="pdf-item">' +
           '<div><h4>' + item.title + '</h4><span>External Link</span></div>' +
           '<a class="btn-view" href="' + item.url + '" target="_blank">Open</a>' +
-        '</div>';
+          '</div>';
+      } else {
+        html += '<div class="pdf-item">' +
+          '<div><h4>' + item.title + '</h4><span>PDF Material</span></div>' +
+          '<button class="btn-view" onclick="openPdf(\'' + item.title + '\', \'' + item.driveFileId + '\')">View</button>' +
+          '</div>';
       }
-      return '<div class="pdf-item">' +
-        '<div><h4>' + item.title + '</h4><span>PDF Material</span></div>' +
-        '<button class="btn-view" onclick="openPdf(\'' + item.title + '\', \'' + item.driveFileId + '\')">View</button>' +
-      '</div>';
-    }).join("");document.getElementById("catModal").classList.add("open");
-}
-  function closeCatModal() { document.getElementById("catModal").classList.remove("open"); }
+    }
+    listEl.innerHTML = html;
+    document.getElementById("catModal").classList.add("open");
+  }
+
+  function closeCatModal() {
+    document.getElementById("catModal").classList.remove("open");
+  }
 
   function openPdf(title, fileId) {
     document.getElementById("pdfTitle").textContent = title;
-    document.getElementById("pdfFrame").src = https://drive.google.com/file/d/${fileId}/preview;
-    document.getElementById("pdfDownload").href = https://drive.google.com/uc?export=download&id=${fileId};
+    document.getElementById("pdfFrame").src = "https://drive.google.com/file/d/" + fileId + "/preview";
+    document.getElementById("pdfDownload").href = "https://drive.google.com/uc?export=download&id=" + fileId;
     document.getElementById("pdfModal").classList.add("open");
   }
 
