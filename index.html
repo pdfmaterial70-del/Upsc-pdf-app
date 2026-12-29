@@ -1,0 +1,62 @@
+Index.html
+<!-- In-App PDF Viewer Modal -->
+<div class="modal" id="pdfModal">
+  <div class="modal-header">
+    <h3 id="modalTitle">PDF Viewer</h3>
+    <div class="modal-actions">
+      <a id="modalDownload" class="btn btn-dl" href="#" target="_blank">Download</a>
+      <button class="close-btn" onclick="closePdf()">Close</button>
+    </div>
+  </div>
+  <iframe id="pdfFrame" src=""></iframe>
+</div>
+
+<script>
+  // Yahan apne Google Drive File IDs add karte rahein:
+  // Link: https://drive.google.com/file/d/FILE_ID/view  --> Sirf FILE_ID copy karein
+  const PDF_DATA = [
+    {
+      title: "Sample Modern History Notes",
+      category: "History • PDF",
+      driveFileId: "REPLACE_WITH_YOUR_FILE_ID"
+    },
+    {
+      title: "Sample Polity Quick Revision",
+      category: "GS • PDF",
+      driveFileId: "REPLACE_WITH_YOUR_FILE_ID"
+    }
+  ];
+
+  const listEl = document.getElementById("pdf-list");
+  PDF_DATA.forEach(item => {
+    const dlUrl = https://drive.google.com/uc?export=download&id=${item.driveFileId};
+    const card = document.createElement("div");
+    card.className = "pdf-item";
+    card.innerHTML = 
+      <div class="pdf-info">
+        <h3>${item.title}</h3>
+        <span>${item.category}</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-view" onclick="openPdf('${item.title}', '${item.driveFileId}')">View</button>
+        <a class="btn btn-dl" href="${dlUrl}" target="_blank">Save</a>
+      </div>
+    ;
+    listEl.appendChild(card);
+  });
+
+  function openPdf(title, fileId) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("pdfFrame").src = https://drive.google.com/file/d/${fileId}/preview;
+    document.getElementById("modalDownload").href = https://drive.google.com/uc?export=download&id=${fileId};
+    document.getElementById("pdfModal").classList.add("open");
+  }
+
+  function closePdf() {
+    document.getElementById("pdfModal").classList.remove("open");
+    document.getElementById("pdfFrame").src = "";
+  }
+</script>
+
+</body>
+</html>
