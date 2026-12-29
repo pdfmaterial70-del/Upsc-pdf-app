@@ -1,3 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPSC PDF Material - Free Study Notes & Daily Quiz</title>
+  <meta name="description" content="Free UPSC PDF notes, History study material, UGC NET notes, and Daily Quiz practice.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f4f6f9; color: #1e293b; padding-bottom: 40px; }
+    header { background: #1e3a8a; color: #fff; padding: 18px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); position: sticky; top: 0; z-index: 10; }
+    header h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+    header p { font-size: 12px; opacity: 0.85; margin-top: 3px; }
+    .container { max-width: 720px; margin: 16px auto; padding: 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: transform 0.15s; border: 1px solid #e2e8f0; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .card:active { transform: scale(0.97); }
+    .card .icon { font-size: 28px; margin-bottom: 8px; }
+    .card h2 { font-size: 14px; font-weight: 600; color: #0f172a; }
+    .section-title { font-size: 15px; font-weight: 700; margin: 20px 0 10px; color: #334155; }
+    .pdf-list { display: flex; flex-direction: column; gap: 10px; }
+    .pdf-item { background: #fff; padding: 12px 14px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+    .pdf-info h3 { font-size: 14px; font-weight: 600; color: #1e293b; }
+    .pdf-info span { font-size: 12px; color: #64748b; }
+    .btn-group { display: flex; gap: 6px; }
+    .btn { padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; }
+    .btn-view { background: #1e3a8a; color: #fff; }
+    .btn-dl { background: #e2e8f0; color: #0f172a; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; flex-direction: column; }
+    .modal.open { display: flex; }
+    .modal-header { background: #0f172a; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal iframe { flex: 1; width: 100%; border: none; background: #fff; }
+    .close-btn { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>UPSC PDF MATERIAL</h1>
+  <p>Free Notes, PYQs & Daily Quiz</p>
+</header>
+
+<div class="container">
+  <div class="grid">
+    <a class="card" href="#pdf-section">
+      <div class="icon">📚</div>
+      <h2>UPSC PDF Notes</h2>
+    </a>
+    <a class="card" href="https://t.me/Apnaitihass" target="_blank">
+      <div class="icon">📢</div>
+      <h2>Telegram Channel</h2>
+    </a>
+    <a class="card" href="#quiz-section">
+      <div class="icon">📝</div>
+      <h2>Daily Quiz</h2>
+    </a>
+    <a class="card" href="#pdf-section">
+      <div class="icon">🏛️</div>
+      <h2>History Special</h2>
+    </a>
+  </div>
+
+  <div class="section-title" id="pdf-section">Latest Study PDFs</div>
+  <div class="pdf-list" id="pdf-list"></div>
+
+  <div class="section-title" id="quiz-section">Daily Quiz & Live MCQ Test</div>
+  <div class="pdf-item">
+    <div class="pdf-info">
+      <h3>History & GS Practice Quiz</h3>
+      <span>Updated Daily</span>
+    </div>
+    <a class="btn btn-view" href="https://t.me/Apnaitihass" target="_blank">Start Quiz</a>
+  </div>
+</div>
+
 <!-- In-App PDF Viewer Modal -->
 <div class="modal" id="pdfModal">
   <div class="modal-header">
