@@ -3,130 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UPSC PDF Material - Free Study Notes & Daily Quiz</title>
-  <meta name="description" content="Free UPSC PDF notes, History study material, UGC NET notes, and Daily Quiz practice.">
+  <title>UPSC PDF Material - Home</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f4f6f9; color: #1e293b; padding-bottom: 40px; }
-    header { background: #1e3a8a; color: #fff; padding: 18px 16px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); position: sticky; top: 0; z-index: 10; }
-    header h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
-    header p { font-size: 12px; opacity: 0.85; margin-top: 3px; }
-    .container { max-width: 720px; margin: 16px auto; padding: 0 12px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .card { background: #fff; border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: transform 0.15s; border: 1px solid #e2e8f0; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .card:active { transform: scale(0.97); }
-    .card .icon { font-size: 28px; margin-bottom: 8px; }
-    .card h2 { font-size: 14px; font-weight: 600; color: #0f172a; }
-    .section-title { font-size: 15px; font-weight: 700; margin: 20px 0 10px; color: #334155; }
-    .pdf-list { display: flex; flex-direction: column; gap: 10px; }
-    .pdf-item { background: #fff; padding: 12px 14px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
-    .pdf-info h3 { font-size: 14px; font-weight: 600; color: #1e293b; }
-    .pdf-info span { font-size: 12px; color: #64748b; }
-    .btn-group { display: flex; gap: 6px; }
-    .btn { padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; }
-    .btn-view { background: #1e3a8a; color: #fff; }
-    .btn-dl { background: #e2e8f0; color: #0f172a; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; flex-direction: column; }
+    body { background: #f2f2f2; color: #111; padding-bottom: 30px; }
+    header {
+      background: #4B00D1; color: #fff; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 20;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .menu-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; line-height: 1; }
+    .header-left h1 { font-size: 19px; font-weight: 600; }
+    .tg-btn {
+      display: flex; align-items: center; gap: 8px;
+      color: #fff; text-decoration: none; font-size: 14px; font-weight: 500;
+    }
+    .tg-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1.5px solid #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 14px 12px; padding: 14px 12px; max-width: 600px; margin: 0 auto;
+    }
+    .card-wrap { text-decoration: none; color: inherit; cursor: pointer; display: block; }
+    .card-box {
+      background: #fff; border-radius: 10px; height: 112px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      transition: transform 0.12s;
+    }
+    .card-box:active { transform: scale(0.96); }
+    .card-label {
+      text-align: center; font-size: 13.5px; font-weight: 600;
+      margin-top: 8px; color: #111; text-transform: uppercase; letter-spacing: 0.2px;
+    }
+    .art-title { font-family: Georgia, serif; font-weight: 900; font-size: 11px; letter-spacing: 0.5px; color: #111; }
+    .art-sub { font-size: 10px; color: #666; margin-top: 4px; font-style: italic; }
+    .art-icon { font-size: 26px; margin: 3px 0; }
+    .badge-oval {
+      border: 1.5px solid #111; border-radius: 50%; padding: 4px 12px;
+      font-size: 11px; font-weight: 800; margin: 4px 0;
+    }
+    .drawer {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50;
+    }
+    .drawer.open { display: flex; }
+    .drawer-content {
+      background: #fff; width: 250px; height: 100%; padding: 20px 16px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .drawer-content h2 { font-size: 17px; color: #4B00D1; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .drawer-content a { text-decoration: none; color: #222; font-size: 15px; font-weight: 500; padding: 6px 0; }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 100; flex-direction: column;
+    }
     .modal.open { display: flex; }
-    .modal-header { background: #0f172a; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-    .modal-header h3 { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; }
-    .modal-actions { display: flex; gap: 8px; }
-    .modal iframe { flex: 1; width: 100%; border: none; background: #fff; }
-    .close-btn { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .modal-header {
+      background: #4B00D1; color: #fff; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-header h3 { font-size: 15px; }
+    .close-btn {
+      background: #ef4444; color: #fff; border: none; padding: 6px 12px;
+      border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .modal-body { background: #fff; flex: 1; overflow-y: auto; padding: 14px; }
+    .pdf-item {
+      border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .pdf-item h4 { font-size: 14px; color: #111; }
+    .pdf-item span { font-size: 12px; color: #64748b; }
+    .btn-view {
+      background: #4B00D1; color: #fff; border: none; padding: 7px 14px;
+      border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+    .pdf-iframe { width: 100%; height: 100%; border: none; }
   </style>
 </head>
-<body>
-
-<header>
-  <h1>UPSC PDF MATERIAL</h1>
-  <p>Free Notes, PYQs & Daily Quiz</p>
-</header>
-
-<div class="container">
-  <div class="grid">
-    <a class="card" href="#pdf-section">
-      <div class="icon">📚</div>
-      <h2>UPSC PDF Notes</h2>
-    </a>
-    <a class="card" href="https://t.me/Apnaitihass" target="_blank">
-      <div class="icon">📢</div>
-      <h2>Telegram Channel</h2>
-    </a>
-    <a class="card" href="#quiz-section">
-      <div class="icon">📝</div>
-      <h2>Daily Quiz</h2>
-    </a>
-    <a class="card" href="#pdf-section">
-      <div class="icon">🏛️</div>
-      <h2>History Special</h2>
-    </a>
+<!-- Category PDF List Modal -->
+<div class="modal" id="catModal">
+  <div class="modal-header">
+    <h3 id="catTitle">PDF List</h3>
+    <button class="close-btn" onclick="closeCatModal()">Close</button>
   </div>
-
-  <div class="section-title" id="pdf-section">Latest Study PDFs</div>
-  <div class="pdf-list" id="pdf-list"></div>
-
-  <div class="section-title" id="quiz-section">Daily Quiz & Live MCQ Test</div>
-  <div class="pdf-item">
-    <div class="pdf-info">
-      <h3>History & GS Practice Quiz</h3>
-      <span>Updated Daily</span>
-    </div>
-    <a class="btn btn-view" href="https://t.me/Apnaitihass" target="_blank">Start Quiz</a>
-  </div>
+  <div class="modal-body" id="catList"></div>
 </div>
 
-<!-- In-App PDF Viewer Modal -->
+<!-- PDF Viewer Modal -->
 <div class="modal" id="pdfModal">
   <div class="modal-header">
-    <h3 id="modalTitle">PDF Viewer</h3>
-    <div class="modal-actions">
-      <a id="modalDownload" class="btn btn-dl" href="#" target="_blank">Download</a>
-      <button class="close-btn" onclick="closePdf()">Close</button>
+    <h3 id="pdfTitle">PDF Viewer</h3>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a id="pdfDownload" class="btn-view" style="background:#fff;color:#000 !important;" href="#" target="_blank">Download</a>
+      <button class="close-btn" onclick="closePdfModal()">Close</button>
     </div>
   </div>
-  <iframe id="pdfFrame" src=""></iframe>
+  <iframe class="pdf-iframe" id="pdfFrame" src=""></iframe>
 </div>
 
 <script>
-  const PDF_DATA = [
-    {
-      title: "Sample Modern History Notes",
-      category: "History • PDF",
-      driveFileId: "REPLACE_WITH_YOUR_FILE_ID"
-    },
-    {
-      title: "Sample Polity Quick Revision",
-      category: "GS • PDF",
-      driveFileId: "REPLACE_WITH_YOUR_FILE_ID"
-    }
-  ];
+  const PDF_DATA = {
+    "ncert-hi": [
+      { title: "Sample Class 6 History NCERT (Hindi)", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+    ],
+    "ncert-en": [
+      { title: "Sample Class 6 History NCERT (English)", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+    ],
+    "ebooks": [
+      { title: "Sample Standard Book Notes", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+    ],
+    "current": [
+      { title: "Monthly Current Affairs PDF", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+    ],
+    "facts": [
+      { title: "Important Articles & Facts", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+    ],
+    "static": [
+      { title: "Static GK One-Liner PDF", driveFileId: "REPLACE_WITH_YOUR_FILE_ID" }
+    ],
+    "mcq": [
+      { title: "History & GS Live Quiz (Telegram)", url: "https://t.me/Apnaitihass" }
+    ]
+  };
 
-  const listEl = document.getElementById("pdf-list");
-  PDF_DATA.forEach(item => {
-    const dlUrl = https://drive.google.com/uc?export=download&id=${item.driveFileId};
-    const card = document.createElement("div");
-    card.className = "pdf-item";
-    card.innerHTML = 
-      <div class="pdf-info">
-        <h3>${item.title}</h3>
-        <span>${item.category}</span>
-      </div>
-      <div class="btn-group">
-        <button class="btn btn-view" onclick="openPdf('${item.title}', '${item.driveFileId}')">View</button>
-        <a class="btn btn-dl" href="${dlUrl}" target="_blank">Save</a>
-      </div>
-    ;
-    listEl.appendChild(card);
-  });
+  function openDrawer() { document.getElementById("drawer").classList.add("open"); }
+  function closeDrawer(e) {
+    if (!e || e.target.id === "drawer") document.getElementById("drawer").classList.remove("open");
+  }
+
+  function openCategory(key, title) {
+    document.getElementById("catTitle").textContent = title;
+    const listEl = document.getElementById("catList");
+    const items = PDF_DATA[key] || [];
+    listEl.innerHTML = items.map(item => {
+      if (item.url) {
+        return <div class="pdf-item">
+          <div><h4>${item.title}</h4><span>External Link</span></div>
+          <a class="btn-view" href="${item.url}" target="_blank">Open</a>
+        </div>;
+      }
+      return <div class="pdf-item">
+        <div><h4>${item.title}</h4><span>PDF Material</span></div>
+        <button class="btn-view" onclick="openPdf('${item.title}', '${item.driveFileId}')">View</button>
+      </div>;
+    }).join("");
+    document.getElementById("catModal").classList.add("open");
+  }
+
+  function closeCatModal() { document.getElementById("catModal").classList.remove("open"); }
 
   function openPdf(title, fileId) {
-    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("pdfTitle").textContent = title;
     document.getElementById("pdfFrame").src = https://drive.google.com/file/d/${fileId}/preview;
-    document.getElementById("modalDownload").href = https://drive.google.com/uc?export=download&id=${fileId};
+    document.getElementById("pdfDownload").href = https://drive.google.com/uc?export=download&id=${fileId};
     document.getElementById("pdfModal").classList.add("open");
   }
 
-  function closePdf() {
+  function closePdfModal() {
     document.getElementById("pdfModal").classList.remove("open");
     document.getElementById("pdfFrame").src = "";
   }
