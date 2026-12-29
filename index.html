@@ -246,26 +246,23 @@
   function closeDrawer(e) {
     if (!e || e.target.id === "drawer") document.getElementById("drawer").classList.remove("open");
   }
-
-  function openCategory(key, title) {
+function openCategory(key, title) {
     document.getElementById("catTitle").textContent = title;
     const listEl = document.getElementById("catList");
     const items = PDF_DATA[key] || [];
-    listEl.innerHTML = items.map(item => {
+  listEl.innerHTML = items.map(function(item) {
       if (item.url) {
-        return <div class="pdf-item">
-          <div><h4>${item.title}</h4><span>External Link</span></div>
-          <a class="btn-view" href="${item.url}" target="_blank">Open</a>
-        </div>;
+        return '<div class="pdf-item">' +
+          '<div><h4>' + item.title + '</h4><span>External Link</span></div>' +
+          '<a class="btn-view" href="' + item.url + '" target="_blank">Open</a>' +
+        '</div>';
       }
-      return `<div class="pdf-item">
-        <div><h4>${item.title}</h4><span>PDF Material</span></div>
-        <button class="btn-view" onclick="openPdf('${item.title}', '${item.driveFileId}')">View</button>
-      </div>`;
-    }).join("");
-    document.getElementById("catModal").classList.add("open");
-  }
-
+      return '<div class="pdf-item">' +
+        '<div><h4>' + item.title + '</h4><span>PDF Material</span></div>' +
+        '<button class="btn-view" onclick="openPdf(\'' + item.title + '\', \'' + item.driveFileId + '\')">View</button>' +
+      '</div>';
+    }).join("");document.getElementById("catModal").classList.add("open");
+}
   function closeCatModal() { document.getElementById("catModal").classList.remove("open"); }
 
   function openPdf(title, fileId) {
